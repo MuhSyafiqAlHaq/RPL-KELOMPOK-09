@@ -1,21 +1,35 @@
 # RPL-KELOMPOK-09
+
 <div align="center">
 
-# 🏛️ LaporKampus
-### Sistem Informasi Pengaduan Fasilitas Kampus
+  <!-- BANNER UTAMA -->
+  <img src="./banner.jpg" alt="Banner LaporKampus" width="100%" />
 
-![Status](https://img.shields.io/badge/Status-Sprint%201%20Completed-brightgreen)
-![Course](https://img.shields.io/badge/Mata%20Kuliah-RPL%2004-blue)
-![Group](https://img.shields.io/badge/Kelompok-9-orange)
-![Platform](https://img.shields.io/badge/Platform-Web%20Application-lightgrey)
+  <br><br>
 
-*Platform pelaporan kerusakan sarana dan prasarana kampus yang cepat, transparan, dan terpantau secara real-time.*
+  # 🏛️ LaporKampus
+  ### Sistem Informasi Pengaduan Fasilitas Kampus
+
+  ![Status](https://img.shields.io/badge/Status-Sprint%201%20Completed-brightgreen)
+  ![Course](https://img.shields.io/badge/Mata%20Kuliah-RPL%2004-blue)
+  ![Group](https://img.shields.io/badge/Kelompok-9-orange)
+  ![Platform](https://img.shields.io/badge/Platform-Web%20Application-lightgrey)
+
+  <br>
+
+  *Platform pelaporan kerusakan sarana dan prasarana kampus yang cepat, transparan, dan terpantau secara real-time.*
 
 </div>
 
 ---
 
-## 📌 Tentang Proyek
+<!-- HEADER TENTANG PROYEK -->
+<div align="center">
+  <img src="./header-proyek.jpg" alt="Tentang Proyek" width="65%" />
+</div>
+
+<br>
+
 **LaporKampus** adalah aplikasi berbasis web yang dirancang untuk mempermudah mahasiswa dalam melaporkan kerusakan fasilitas kampus (seperti AC mati, proyektor rusak, kursi patah, atau gangguan jaringan) kepada pihak pengelola sarana dan prasarana (Sarpras). Sistem ini menggantikan metode pelaporan manual agar setiap laporan tercatat rapi dan progres perbaikannya dapat dipantau langsung oleh pelapor.
 
 ## ✨ Fitur Utama
@@ -30,7 +44,14 @@ Seluruh dokumen perencanaan awal proyek dapat diakses pada tautan berikut:
 2. 📄 [Profil Project](./02-profil-project.md)
 3. 📄 [Project Charter](./03-project-charter.md)
 
-## 👥 Tim Pengembang (Kelompok 9)
+---
+
+<!-- HEADER TIM PENGEMBANG -->
+<div align="center">
+  <img src="./header-tim.jpg" alt="Kenalan Dengan Tim" width="65%" />
+</div>
+
+<br>
 
 | No | Nama Lengkap | NIM | Akun GitHub |
 | :-: | :--- | :--- | :--- |
