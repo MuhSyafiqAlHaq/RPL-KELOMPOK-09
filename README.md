@@ -47,7 +47,7 @@ Klik tautan folder di bawah ini untuk melihat detail dokumen, pemodelan sistem, 
 | Folder | Isi & Keterangan | Status |
 | :--- | :--- | :---: |
 | 📁 **[Sprint-1](./Sprint-1/README.md)** | Dokumen inisiasi proyek (*Profil Kelompok, Profil Project, Project Charter*) | ✅ Selesai |
-| 📁 **[Sprint-2](./Sprint-2/README.md)** | Pemodelan sistem UML (*Konteks, Use Case, Activity, Sequence, Deployment*) & Mockup | ✅ Selesai |
+| 📁 **[Sprint-2](./sprint-2/README.md)** | Pemodelan sistem UML (*Konteks, Use Case, Activity, Sequence, Deployment*) & Mockup | ✅ Selesai |
 | 📁 **[LaporKampus](./laporkampus/README.md)** | *Source code* & aset pengembangan aplikasi web LaporKampus | ✅ Selesai |
 
 ---
