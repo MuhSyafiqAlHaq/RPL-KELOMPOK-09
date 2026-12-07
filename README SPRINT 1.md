@@ -10,7 +10,7 @@
   # 🏛️ LaporKampus
   ### Sistem Informasi Pengaduan Fasilitas Kampus
 
-  ![Status](https://img.shields.io/badge/Status-Sprint%201%20Completed-brightgreen)
+  ![Status](https://img.shields.io/badge/Status-In%20Progress-brightgreen)
   ![Course](https://img.shields.io/badge/Mata%20Kuliah-RPL%2004-blue)
   ![Group](https://img.shields.io/badge/Kelompok-9-orange)
   ![Platform](https://img.shields.io/badge/Platform-Web%20Application-lightgrey)
@@ -38,11 +38,17 @@
 - **Pelacakan Status Real-Time:** Mahasiswa dapat memantau status laporan (`Menunggu`, `Diproses`, atau `Selesai`).
 - **Manajemen Tindak Lanjut (Admin):** Dashboard bagi petugas kampus untuk memverifikasi laporan masuk dan memperbarui status perbaikan.
 
-## 📂 Dokumen Sprint 1
-Seluruh dokumen perencanaan awal proyek dapat diakses pada tautan berikut:
-1. 📄 [Profil Kelompok](./01-profil-kelompok.md)
-2. 📄 [Profil Project](./02-profil-project.md)
-3. 📄 [Project Charter](./03-project-charter.md)
+---
+
+## 🗂️ Struktur Direktori & Navigasi Proyek
+
+Klik tautan folder di bawah ini untuk melihat detail dokumen, pemodelan sistem, dan kode sumber aplikasi:
+
+| Folder | Isi & Keterangan | Status |
+| :--- | :--- | :---: |
+| 📁 **[Sprint-1](./Sprint-1)** | Dokumen inisiasi proyek (*Profil Kelompok, Profil Project, Project Charter*) | ✅ Selesai |
+| 📁 **[Sprint-2](./Sprint-2)** | Pemodelan sistem UML (*Konteks, Use Case, Activity, Sequence, Deployment*) & Mockup | 🔄 Proses |
+| 📁 **[LaporKampus](./laporkampus)** | *Source code* & aset pengembangan aplikasi web LaporKampus | ⏳ Berikutnya |
 
 ---
 
