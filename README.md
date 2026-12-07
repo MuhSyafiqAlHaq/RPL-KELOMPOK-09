@@ -34,10 +34,10 @@ Seluruh dokumen perencanaan awal proyek dapat diakses pada tautan berikut:
 
 | No | Nama Lengkap | NIM | Akun GitHub |
 | :-: | :--- | :--- | :--- |
-| 1 | `[Nama Ketua]` | `[NIM]` | `@akbar-kaizo` |
-| 2 | `[Nama Anggota 2]` | `[NIM]` | `@username2` |
-| 3 | `[Nama Anggota 3]` | `[NIM]` | `@username3` |
-| 4 | `[Nama Anggota 4]` | `[NIM]` | `@username4` |
+| 1 | `Muhammad Akbar` | `240504103` | `@akbar-kaizo` |
+| 2 | `Muhammad Syafiq Al Haq` | `240504107` | `@MuhSyafiqAlHaq` |
+| 3 | `Riski Ananda` | `240504116` | `@username3` |
+| 4 | `M. Qadafi Sahputra` | `250504141` | `@username4` |
 
 ---
 <div align="center">
