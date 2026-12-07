@@ -32,12 +32,12 @@ Seluruh dokumen perencanaan awal proyek dapat diakses pada tautan berikut:
 
 ## 👥 Tim Pengembang (Kelompok 9)
 
-| No | Nama Lengkap | NIM | Peran (Role) | Akun GitHub |
-| :-: | :--- | :--- | :--- | :--- |
-| 1 | `[Nama Ketua]` | `[NIM]` | Project Manager & Backend | `@akbar-kaizo` |
-| 2 | `[Nama Anggota 2]` | `[NIM]` | System Analyst (UML) | `@username2` |
-| 3 | `[Nama Anggota 3]` | `[NIM]` | UI/UX Designer (Mockup) | `@username3` |
-| 4 | `[Nama Anggota 4]` | `[NIM]` | Technical Writer & QA | `@username4` |
+| No | Nama Lengkap | NIM | Akun GitHub |
+| :-: | :--- | :--- | :--- |
+| 1 | `[Nama Ketua]` | `[NIM]` | `@akbar-kaizo` |
+| 2 | `[Nama Anggota 2]` | `[NIM]` | `@username2` |
+| 3 | `[Nama Anggota 3]` | `[NIM]` | `@username3` |
+| 4 | `[Nama Anggota 4]` | `[NIM]` | `@username4` |
 
 ---
 <div align="center">
