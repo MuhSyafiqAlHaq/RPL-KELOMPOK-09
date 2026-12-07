@@ -8,7 +8,7 @@ Teknologi: Node.js, Express, SQLite, JWT, bcrypt.
 2. Buka terminal di folder project, lalu jalankan:
    npm install
    npm start
-3. Untuk user Buka http://localhost:3000](https://refactored-umbrella-966qvgwr6996fp69j-3000.app.github.dev/ di browser.
+3. Untuk user Buka https://refactored-umbrella-966qvgwr6996fp69j-3000.app.github.dev/ di browser.
 
 Database `data/laporkampus.db` dan folder `uploads/` dibuat otomatis
 saat server pertama kali dijalankan.
