@@ -6,7 +6,7 @@
 | **Nama Proyek** | Sistem Informasi Pengaduan Fasilitas Kampus (LaporKampus) |
 | **Kode / Kelas** | RPL 04 — Kelompok 9 |
 | **Asisten Dosen** | Cut Alna Fadhilla TA |
-| **Project Manager** | `[Nama Ketua Kelompok]` |
+| **Project Manager** | `Muhammad Akbar` |
 | **Tanggal Mulai** | 20 November 2026 |
 | **Target Selesai Perancangan** | 30 November 2026 (Sprint 2) |
 
@@ -48,7 +48,7 @@ Proyek **LaporKampus** bertujuan merancang bangun sebuah sistem informasi berbas
 
 ## 6. Persetujuan Tim
 Dokumen ini disetujui oleh seluruh anggota Kelompok 9 sebagai acuan pengerjaan proyek pada mata kuliah Rekayasa Perangkat Lunak:
-1. `[Nama Ketua Kelompok]` — Project Manager
-2. `[Nama Anggota 2]` — System Analyst
-3. `[Nama Anggota 3]` — UI/UX Designer
-4. `[Nama Anggota 4]` — Technical Writer & QA
+1. `Muhammad Akbar` - 240504103
+2. `Muhammad Syafiq Al Haq` - 240504107
+3. `Riski Ananda` - 240504116
+4. `M. Qadafi Sahputra` 250504141
