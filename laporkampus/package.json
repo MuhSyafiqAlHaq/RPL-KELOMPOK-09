@@ -4,7 +4,7 @@
   "description": "Sistem pelaporan kerusakan fasilitas kampus",
   "main": "api/index.js",
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   },
   "scripts": {
     "start": "node api/index.js"
