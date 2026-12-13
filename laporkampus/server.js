@@ -35,6 +35,15 @@ const router = express.Router();
 app.use(express.json());
 app.use(express.static(PUBLIC_DIR));
 
+// Normalisasi jalur URL dari Vercel catch-all route
+app.use((req, res, next) => {
+  if (req.query && req.query.route) {
+    const raw = Array.isArray(req.query.route) ? req.query.route.join("/") : String(req.query.route);
+    req.url = "/" + raw.replace(/^\/+/, "");
+  }
+  next();
+});
+
 function auth(roles) {
   return (req, res, next) => {
     const t = (req.headers.authorization || "").replace("Bearer ", "");
