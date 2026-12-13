@@ -133,16 +133,20 @@ function cnt(rows){var c={Semua:rows.length};STATUS.forEach(function(s){c[s]=row
 function okBox(){var m=S.msg;S.msg="";return m?'<div class="ok" role="status">'+esc(m)+'</div>':""}
 function errBox(){return S.err?'<div class="errbox" role="alert">'+esc(S.err)+'</div>':""}
 function fotoGagal(e){e.parentNode.innerHTML='<span class="mut">Foto tidak dapat dimuat.</span>'}
-function fotoBox(r){return r.foto?'<a href="'+esc(r.foto)+'" target="_blank" rel="noopener"><img class="pic" alt="Foto laporan" src="'+esc(r.foto)+'" onerror="fotoGagal(this)"></a>':'<span class="mut">Tidak ada foto</span>'}
+function fotoBox(r){
+  if(!r.foto)return '<span class="mut">Tidak ada foto</span>';
+  var img='<img class="pic" alt="Foto laporan" src="'+esc(r.foto)+'" onerror="fotoGagal(this)">';
+  return r.foto.indexOf("data:")===0?img:'<a href="'+esc(r.foto)+'" target="_blank" rel="noopener">'+img+'</a>';
+}
 function fotoInfo(){return S.file?'Foto terpilih: '+esc(S.fname)+' ('+Math.round(S.file.size/1024)+' KB) <button class="link" data-act="nofoto">Hapus foto</button>':''}
 function shrink(file){
   return new Promise(function(ok,fail){
     var url=URL.createObjectURL(file),im=new Image();
     im.onload=function(){
-      var sc=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas"),x;
+      var sc=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas"),x;
       c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);
       x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
-      URL.revokeObjectURL(url);c.toBlob(function(b){b?ok(b):fail()},"image/jpeg",0.82);
+      URL.revokeObjectURL(url);c.toBlob(function(b){b?ok(b):fail()},"image/jpeg",0.78);
     };
     im.onerror=function(){URL.revokeObjectURL(url);fail()};
     im.src=url;
@@ -174,15 +178,13 @@ var ES=null;
 function liveDot(){var d=document.getElementById("live");if(d){d.className="live"+(S.live?" on":"");d.textContent=S.live?"Real-time aktif":"Menyambung ulang..."}}
 function sync(){
   var v=S.view;if(!S.user||/^(form|detail|login|register|profil)$/.test(v))return;
-  load(v).then(function(){var a=document.activeElement;if(v==="list"&&a&&a.id==="q"){var el=document.getElementById("rows");if(el)el.innerHTML=adminRows()}else render()}).catch(function(){});
+  load(v).then(function(){S.live=true;liveDot();var a=document.activeElement;if(v==="list"&&a&&a.id==="q"){var el=document.getElementById("rows");if(el)el.innerHTML=adminRows()}else render()}).catch(function(){S.live=false;liveDot()});
 }
 function live(on){
-  if(ES){ES.close();ES=null}S.live=false;
-  if(!on||!window.EventSource)return;
-  ES=new EventSource("/events");
-  ES.onopen=function(){S.live=true;liveDot()};
-  ES.onerror=function(){S.live=false;liveDot()};
-  ES.onmessage=sync;
+  if(ES){clearInterval(ES);ES=null}S.live=false;
+  if(!on)return;
+  S.live=true;liveDot();
+  ES=setInterval(sync,4000);
 }
 function enter(){live(true);go(S.user.role==="admin"?"list":"home")}
 function topBar(){
