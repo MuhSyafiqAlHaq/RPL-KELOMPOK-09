@@ -155,7 +155,7 @@ function shrink(file){
 function logout(){live(false);S.user=null;S.token="";S.rows=[];try{sessionStorage.removeItem("lk")}catch(e){}S.view="login";render()}
 function api(path,opt){
   opt=opt||{};opt.headers=Object.assign({},opt.headers,S.token?{Authorization:"Bearer "+S.token}:{});
-  return fetch(path,opt).then(function(r){
+  return fetch("/api"+path,opt).then(function(r){
     return r.json().catch(function(){return{}}).then(function(d){
       if(r.status===401&&S.token){logout();S.err="Sesi berakhir. Silakan login lagi.";render();throw new Error(S.err)}
       if(!r.ok)throw new Error(d.error||"Terjadi kesalahan.");
