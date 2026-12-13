@@ -1,5 +1,5 @@
-// Database SQLite: users, ruangan, fasilitas, laporan (Kompatibel Lokal & Vercel)
-const Database = require("better-sqlite3");
+// Database SQLite bawaan Node.js 26 (Kompatibel Vercel & Lokal)
+const { DatabaseSync } = require("node:sqlite");
 const bcrypt = require("bcryptjs");
 const path = require("path");
 const fs = require("fs");
@@ -7,21 +7,21 @@ const fs = require("fs");
 const isVercel = Boolean(process.env.VERCEL);
 const file = process.env.DB_PATH || (isVercel ? "/tmp/laporkampus.db" : path.join(__dirname, "data", "laporkampus.db"));
 fs.mkdirSync(path.dirname(file), { recursive: true });
-const db = new Database(file);
+const db = new DatabaseSync(file);
 
 const USERS = `(id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL,
   nama TEXT NOT NULL, role TEXT NOT NULL CHECK (role IN ('mahasiswa','dosen','admin')))`;
 
 const old = db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='users'").get();
 if (old && !old.sql.includes("dosen")) {
-  db.pragma("foreign_keys = OFF");
+  db.exec("PRAGMA foreign_keys = OFF;");
   db.exec(`BEGIN;
     CREATE TABLE users_baru ${USERS};
     INSERT INTO users_baru (id,username,password_hash,nama,role) SELECT id,username,password_hash,nama,role FROM users;
     DROP TABLE users; ALTER TABLE users_baru RENAME TO users;
   COMMIT;`);
 }
-db.pragma("foreign_keys = ON");
+db.exec("PRAGMA foreign_keys = ON;");
 
 db.exec(`
 CREATE TABLE IF NOT EXISTS users ${USERS};
@@ -62,7 +62,7 @@ if (!db.prepare("SELECT COUNT(*) c FROM ruangan").get().c) {
     ["Ruangan 5", "Lab Komputer", ["AC", "Komputer", "Proyektor", "Lampu", "Stop kontak"]],
     ["Ruangan 6", "Perpustakaan", ["AC", "Lampu", "Stop kontak", "Kursi / Meja"]],
   ].forEach(([n, k, fs]) => {
-    const id = R.run(n, k).lastInsertRowid;
+    const id = Number(R.run(n, k).lastInsertRowid);
     fs.forEach((f) => F.run(id, f));
   });
 }
