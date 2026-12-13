@@ -22,6 +22,7 @@ const upload = multer({
 });
 
 const app = express();
+const router = express.Router();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "..", "public")));
 
@@ -44,7 +45,7 @@ const sign = (u) => {
 };
 
 // Login
-app.post("/login", (req, res) => {
+router.post("/login", (req, res) => {
   const { username, password } = req.body || {};
   const u = db.prepare("SELECT * FROM users WHERE username = ?").get(String(username || "").trim().toLowerCase());
   if (!u || !bcrypt.compareSync(String(password || ""), u.password_hash))
@@ -53,7 +54,7 @@ app.post("/login", (req, res) => {
 });
 
 // Daftar akun
-app.post("/register", (req, res) => {
+router.post("/register", (req, res) => {
   const b = req.body || {};
   const nama = String(b.nama || "").trim();
   const username = String(b.username || "").trim().toLowerCase();
@@ -71,10 +72,10 @@ app.post("/register", (req, res) => {
 });
 
 // Profil
-app.get("/profil", auth(), (req, res) => {
+router.get("/profil", auth(), (req, res) => {
   res.json(db.prepare("SELECT id,username,nama,role FROM users WHERE id = ?").get(req.user.id));
 });
-app.put("/profil/role", auth(PELAPOR), (req, res) => {
+router.put("/profil/role", auth(PELAPOR), (req, res) => {
   const role = (req.body || {}).role;
   if (!PELAPOR.includes(role)) return res.status(400).json({ error: "Peran tidak valid." });
   db.prepare("UPDATE users SET role = ? WHERE id = ?").run(role, req.user.id);
@@ -90,7 +91,7 @@ function worst(list) {
   }
   return b;
 }
-app.get("/denah", auth(), (req, res) => {
+router.get("/denah", auth(), (req, res) => {
   const by = {};
   db.prepare("SELECT id,id_fasilitas,status,deskripsi,created_at,updated_at FROM laporan WHERE id_fasilitas IS NOT NULL ORDER BY id DESC")
     .all().forEach((l) => (by[l.id_fasilitas] = by[l.id_fasilitas] || []).push(l));
@@ -107,8 +108,8 @@ app.get("/denah", auth(), (req, res) => {
   );
 });
 
-// Kirim laporan (Foto disimpan sebagai Base64 agar jalan di Vercel tanpa disk permanen)
-app.post("/laporan", auth(PELAPOR), upload.single("foto"), (req, res) => {
+// Kirim laporan
+router.post("/laporan", auth(PELAPOR), upload.single("foto"), (req, res) => {
   const deskripsi = String(req.body.deskripsi || "").trim();
   const f = db
     .prepare("SELECT f.id, f.nama AS fas, r.nama AS ruang FROM fasilitas f JOIN ruangan r ON r.id = f.id_ruangan WHERE f.id = ?")
@@ -125,11 +126,11 @@ app.post("/laporan", auth(PELAPOR), upload.single("foto"), (req, res) => {
   const r = db
     .prepare("INSERT INTO laporan (id_mahasiswa,lokasi,fasilitas,deskripsi,id_fasilitas,foto) VALUES (?,?,?,?,?,?)")
     .run(req.user.id, f.ruang, f.fas, deskripsi, f.id, foto);
-  res.status(201).json({ id: r.lastInsertRowid });
+  res.status(201).json({ id: Number(r.lastInsertRowid) });
 });
 
 // Laporan milik sendiri
-app.get("/laporan/saya", auth(PELAPOR), (req, res) => {
+router.get("/laporan/saya", auth(PELAPOR), (req, res) => {
   res.json(
     db.prepare(`SELECT l.*, u.nama AS pelapor, u.role AS peran FROM laporan l JOIN users u ON u.id = l.id_mahasiswa
                 WHERE l.id_mahasiswa = ? ORDER BY l.id DESC`).all(req.user.id)
@@ -137,7 +138,7 @@ app.get("/laporan/saya", auth(PELAPOR), (req, res) => {
 });
 
 // Admin: semua laporan
-app.get("/admin/laporan", auth("admin"), (req, res) => {
+router.get("/admin/laporan", auth("admin"), (req, res) => {
   const f = STATUS.includes(req.query.status) ? req.query.status : null;
   res.json(
     db.prepare(`SELECT l.*, u.nama AS pelapor, u.role AS peran FROM laporan l JOIN users u ON u.id = l.id_mahasiswa
@@ -146,7 +147,7 @@ app.get("/admin/laporan", auth("admin"), (req, res) => {
 });
 
 // Admin: ubah status dan catatan
-app.put("/admin/laporan/:id/status", auth("admin"), (req, res) => {
+router.put("/admin/laporan/:id/status", auth("admin"), (req, res) => {
   const { status, catatan } = req.body || {};
   if (!STATUS.includes(status)) return res.status(400).json({ error: "Status tidak valid." });
   const r = db
@@ -155,6 +156,9 @@ app.put("/admin/laporan/:id/status", auth("admin"), (req, res) => {
   if (!r.changes) return res.status(404).json({ error: "Laporan tidak ditemukan." });
   res.json({ ok: true });
 });
+
+app.use("/api", router);
+app.use("/", router);
 
 app.use((err, req, res, next) => {
   const msg = err.code === "LIMIT_FILE_SIZE" ? "Ukuran foto maksimal 2 MB." : err.message || "Terjadi kesalahan.";
