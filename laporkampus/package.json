@@ -2,12 +2,12 @@
   "name": "laporkampus",
   "version": "1.0.0",
   "description": "Sistem pelaporan kerusakan fasilitas kampus",
-  "main": "api/index.js",
+  "main": "server.js",
   "engines": {
     "node": "26.x"
   },
   "scripts": {
-    "start": "node api/index.js"
+    "start": "node server.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
