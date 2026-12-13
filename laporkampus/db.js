@@ -1,18 +1,17 @@
-// Database SQLite: users, ruangan, fasilitas, laporan
+// Database SQLite: users, ruangan, fasilitas, laporan (Kompatibel Lokal & Vercel)
 const Database = require("better-sqlite3");
 const bcrypt = require("bcryptjs");
 const path = require("path");
 const fs = require("fs");
 
-const file = process.env.DB_PATH || path.join(__dirname, "data", "laporkampus.db");
+const isVercel = Boolean(process.env.VERCEL);
+const file = process.env.DB_PATH || (isVercel ? "/tmp/laporkampus.db" : path.join(__dirname, "data", "laporkampus.db"));
 fs.mkdirSync(path.dirname(file), { recursive: true });
 const db = new Database(file);
 
 const USERS = `(id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL,
   nama TEXT NOT NULL, role TEXT NOT NULL CHECK (role IN ('mahasiswa','dosen','admin')))`;
 
-// Migrasi otomatis: database lama hanya mengenal peran mahasiswa dan admin.
-// Isi tabel users disalin ke tabel baru yang juga mengenal peran dosen.
 const old = db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='users'").get();
 if (old && !old.sql.includes("dosen")) {
   db.pragma("foreign_keys = OFF");
@@ -45,13 +44,12 @@ CREATE TABLE IF NOT EXISTS laporan (
   updated_at    TEXT NOT NULL DEFAULT (datetime('now')),
   id_fasilitas  INTEGER REFERENCES fasilitas(id)
 );`);
-// Database lama: tambahkan kolom penghubung laporan ke fasilitas
+
 if (!db.prepare("PRAGMA table_info(laporan)").all().some((c) => c.name === "id_fasilitas"))
   db.exec("ALTER TABLE laporan ADD COLUMN id_fasilitas INTEGER REFERENCES fasilitas(id)");
 db.exec(`CREATE INDEX IF NOT EXISTS idx_laporan_mhs ON laporan(id_mahasiswa);
          CREATE INDEX IF NOT EXISTS idx_laporan_fas ON laporan(id_fasilitas);`);
 
-// Data awal ruangan dan fasilitas (hanya kalau masih kosong). Silakan ubah nama dan isinya.
 if (!db.prepare("SELECT COUNT(*) c FROM ruangan").get().c) {
   const R = db.prepare("INSERT INTO ruangan (nama,ket) VALUES (?,?)");
   const F = db.prepare("INSERT INTO fasilitas (id_ruangan,nama) VALUES (?,?)");
@@ -69,7 +67,6 @@ if (!db.prepare("SELECT COUNT(*) c FROM ruangan").get().c) {
   });
 }
 
-// Akun dan laporan contoh (hanya untuk database baru)
 if (db.prepare("SELECT COUNT(*) c FROM users").get().c === 0) {
   const u = db.prepare("INSERT INTO users (username,password_hash,nama,role) VALUES (?,?,?,?)");
   u.run("andi", bcrypt.hashSync("mhs123", 10), "Andi", "mahasiswa");
