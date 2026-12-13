@@ -1,72 +1,81 @@
-# RPL-KELOMPOK-09
-
 <div align="center">
 
-  <!-- BANNER UTAMA -->
-  <img src="./banner.jpg" alt="Banner LaporKampus" width="100%" />
+<img src="./assets/banner.jpg" alt="Banner LaporKampus" width="100%"/>
 
-  <br><br>
+<img src="https://img.shields.io/badge/Status-In_Progress-22c55e?style=for-the-badge" alt="Status"/> <img src="https://img.shields.io/badge/Mata_Kuliah-RPL_04-3b82f6?style=for-the-badge" alt="Mata_Kuliah"/> <img src="https://img.shields.io/badge/Kelompok-9-a855f7?style=for-the-badge" alt="Kelompok"/> <img src="https://img.shields.io/badge/Platform-Web-06b6d4?style=for-the-badge" alt="Platform"/>
 
-  # 🏛️ LaporKampus
-  ### Sistem Informasi Pengaduan Fasilitas Kampus
+### ✦ Satu laporan, satu langkah menuju kampus yang lebih nyaman ✦
 
-  ![Status](https://img.shields.io/badge/Status-In%20Progress-brightgreen)
-  ![Course](https://img.shields.io/badge/Mata%20Kuliah-RPL%2004-blue)
-  ![Group](https://img.shields.io/badge/Kelompok-9-orange)
-  ![Platform](https://img.shields.io/badge/Platform-Web%20Application-lightgrey)
-
-  <br>
-
-  *Platform pelaporan kerusakan sarana dan prasarana kampus yang cepat, transparan, dan terpantau secara real-time.*
+*Platform pelaporan kerusakan sarana dan prasarana kampus yang cepat, transparan, dan terpantau secara real-time.*
 
 </div>
 
 ---
 
-<!-- HEADER TENTANG PROYEK -->
+<p align="center"><img src="./assets/header-tim.jpg" alt="Kenalan Dengan Tim" width="70%"/></p>
+
+<p align="center">
+<a href="https://github.com/akbar-kaizo"><img src="./assets/anggota1.jpg" alt="Muhammad Akbar" width="24%"/></a>
+<a href="https://github.com/MuhSyafiqAlHaq"><img src="./assets/anggota2.jpg" alt="Muhammad Syafiq Al Haq" width="24%"/></a>
+<img src="./assets/anggota3.jpg" alt="Riski Ananda" width="24%"/>
+<img src="./assets/anggota4.jpg" alt="M. Qadafi Sahputra" width="24%"/>
+</p>
+
+---
+
+<p align="center"><img src="./assets/header-proyek.jpg" alt="Tentang Proyek" width="70%"/></p>
+
 <div align="center">
-  <img src="./header-proyek.jpg" alt="Tentang Proyek" width="65%" />
+
+**LaporKampus** adalah aplikasi berbasis web yang mempermudah mahasiswa melaporkan kerusakan fasilitas kampus<br>
+(AC mati, proyektor rusak, kursi patah, atau gangguan jaringan) kepada pihak Sarana dan Prasarana (Sarpras).<br>
+Sistem ini menggantikan pelaporan manual agar setiap laporan tercatat rapi dan progresnya dapat dipantau.
+
+| 🏫 Masalah di Kampus | ⇄ | 💻 Di LaporKampus |
+|:---:|:---:|:---:|
+| Fasilitas rusak | **Lapor** | Formulir + bukti foto |
+| Menunggu kabar | **Pantau** | Status real-time |
+| Perbaikan | **Tindak lanjut** | Dashboard admin |
+
 </div>
 
-<br>
-
-**LaporKampus** adalah aplikasi berbasis web yang dirancang untuk mempermudah mahasiswa dalam melaporkan kerusakan fasilitas kampus (seperti AC mati, proyektor rusak, kursi patah, atau gangguan jaringan) kepada pihak pengelola sarana dan prasarana (Sarpras). Sistem ini menggantikan metode pelaporan manual agar setiap laporan tercatat rapi dan progres perbaikannya dapat dipantau langsung oleh pelapor.
-
-## ✨ Fitur Utama
-- **Autentikasi Pengguna:** Login terpisah untuk **Mahasiswa** dan **Admin Sarpras**.
-- **Pengaduan Kerusakan:** Formulir pelaporan lengkap dengan kategori fasilitas, lokasi gedung/ruangan, deskripsi kerusakan, dan bukti foto.
-- **Pelacakan Status Real-Time:** Mahasiswa dapat memantau status laporan (`Menunggu`, `Diproses`, atau `Selesai`).
-- **Manajemen Tindak Lanjut (Admin):** Dashboard bagi petugas kampus untuk memverifikasi laporan masuk dan memperbarui status perbaikan.
-
 ---
 
-## 🗂️ Struktur Direktori & Navigasi Proyek
+<p align="center"><img src="./assets/header-fitur.jpg" alt="Fitur Utama" width="70%"/></p>
 
-Klik tautan folder di bawah ini untuk melihat detail dokumen, pemodelan sistem, dan kode sumber aplikasi:
-
-| Folder | Isi & Keterangan | Status |
-| :--- | :--- | :---: |
-| 📁 **[Sprint-1](./Sprint-1/README.md)** | Dokumen inisiasi proyek (*Profil Kelompok, Profil Project, Project Charter*) | ✅ Selesai |
-| 📁 **[Sprint-2](./sprint-2/README.md)** | Pemodelan sistem UML (*Konteks, Use Case, Activity, Sequence, Deployment*) & Mockup | ✅ Selesai |
-| 📁 **[LaporKampus](./laporkampus/README.md)** | *Source code* & aset pengembangan aplikasi web LaporKampus | ✅ Selesai |
-
----
-
-<!-- HEADER TIM PENGEMBANG -->
 <div align="center">
-  <img src="./header-tim.jpg" alt="Kenalan Dengan Tim" width="65%" />
+
+| 🔐 | 📝 | 📡 | 🛠️ |
+|:---:|:---:|:---:|:---:|
+| **Autentikasi** | **Pengaduan** | **Pelacakan Status** | **Tindak Lanjut** |
+| Login Mahasiswa dan Admin Sarpras | Kategori, lokasi, deskripsi, foto | Pantau progres laporan | Admin verifikasi dan perbarui status |
+
 </div>
 
-<br>
+---
 
-| No | Nama Lengkap | NIM | Akun GitHub |
-| :-: | :--- | :--- | :--- |
-| 1 | `Muhammad Akbar` | `240504103` | `@akbar-kaizo` |
-| 2 | `Muhammad Syafiq Al Haq` | `240504107` | `@MuhSyafiqAlHaq` |
-| 3 | `Riski Ananda` | `240504116` | `@username3` |
-| 4 | `M. Qadafi Sahputra` | `250504141` | `@username4` |
+<p align="center"><img src="./assets/header-alur.jpg" alt="Alur Pengaduan" width="70%"/></p>
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/1-Menunggu-f59e0b?style=for-the-badge" alt="1"/> ➜ <img src="https://img.shields.io/badge/2-Diproses-3b82f6?style=for-the-badge" alt="2"/> ➜ <img src="https://img.shields.io/badge/3-Selesai-22c55e?style=for-the-badge" alt="3"/>
+
+</div>
 
 ---
+
+<p align="center"><img src="./assets/header-folder.jpg" alt="Navigasi Proyek" width="70%"/></p>
+
 <div align="center">
-  <sub>Dikembangkan untuk memenuhi tugas mata kuliah Rekayasa Perangkat Lunak (RPL 04) — 2026</sub>
+
+| Folder | Isi | Status |
+|:---|:---|:---:|
+| 📁 **[Sprint-1](./Sprint-1/README.md)** | Profil Kelompok, Profil Project, Project Charter | ✅ Selesai |
+| 📁 **[Sprint-2](./sprint-2/README.md)** | UML (Konteks, Use Case, Activity, Sequence, Deployment) & Mockup | ✅ Selesai |
+| 📁 **[LaporKampus](./laporkampus/README.md)** | Source code & aset aplikasi web | ✅ Selesai |
+
+---
+
+<sub>Dikembangkan untuk memenuhi tugas mata kuliah Rekayasa Perangkat Lunak (RPL 04) — 2026</sub>
+
 </div>
