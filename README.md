@@ -26,7 +26,7 @@
 <a href="https://github.com/akbar-kaizo"><img src="./assets/anggota1.jpg" alt="Muhammad Akbar" width="24%"/></a>
 <a href="https://github.com/MuhSyafiqAlHaq"><img src="./assets/anggota2.jpg" alt="Muhammad Syafiq Al Haq" width="24%"/></a>
 <img src="./assets/anggota3.jpg" alt="Riski Ananda" width="24%"/>
-<img src="./assets/anggota4.jpg" alt="M. Qadafi Sahputra" width="24%"/>
+<img src="./assets/anggota4.jpeg" alt="M. Qadafi Sahputra" width="24%"/>
 </p>
 
 <img src="./assets/garis.jpg" alt="" width="100%"/>
