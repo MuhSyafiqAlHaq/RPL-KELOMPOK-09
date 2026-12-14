@@ -6,7 +6,11 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=3000&pause=800&color=22D3EE&center=true&vCenter=true&width=600&lines=Lapor+kerusakan+fasilitas+kampus;Pantau+status+perbaikan;Lapor+Cepat%2C+Kampus+Hebat" alt="Teks animasi"/>
 
-<a href="LINK_WEBSITE"><img src="https://img.shields.io/badge/%F0%9F%9A%80_BUKA_WEBSITE-LaporKampus-a855f7?style=for-the-badge" alt="Buka Website" height="45"/></a>
+<div align="center">
+  <a href="https://refactored-umbrella-966qvgwr6996fp69j-3000.app.github.dev/" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/%F0%9F%9A%80_BUKA_WEBSITE-LaporKampus-a855f7?style=for-the-badge" alt="Buka Website LaporKampus" height="45"/>
+  </a>
+</div>
 
 ### ✦ Satu laporan, satu langkah menuju kampus yang lebih nyaman ✦
 
