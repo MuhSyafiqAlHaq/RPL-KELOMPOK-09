@@ -148,4 +148,4 @@ flowchart LR
 
 </div>
 
-<img src="./assets/footer.jpg" alt="Terima kasih sudah berkunjung" width="100%"/>
+<img src="./assets/footer.jpeg" alt="Terima kasih sudah berkunjung" width="100%"/>
