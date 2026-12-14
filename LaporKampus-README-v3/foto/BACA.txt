@@ -1,1 +1,0 @@
-Taruh foto1.jpg sampai foto4.jpg di sini (urut sesuai anggota), lalu jalankan: python buat_gambar.py
