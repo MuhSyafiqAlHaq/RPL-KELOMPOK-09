@@ -90,6 +90,26 @@
 +--------------------------------------------+
 ```
 
+## Hasil Mockup
+
+### 1. Halaman Login
+![Halaman Login](mockup/01-login.png)
+
+### 2. Dashboard Mahasiswa
+![Dashboard Mahasiswa](mockup/02-dashboard-mahasiswa.png)
+
+### 3. Form Laporan Kerusakan
+![Form Laporan Kerusakan](mockup/03-form-laporan.png)
+
+### 4. Daftar & Status Laporan Saya
+![Daftar & Status Laporan Saya](mockup/04-laporan-saya.png)
+
+### 5. Daftar Laporan Masuk (Admin)
+![Daftar Laporan Masuk (Admin)](mockup/05-laporan-masuk.png)
+
+### 6. Detail Laporan & Update Status (Admin)
+![Detail Laporan & Update Status (Admin)](mockup/06-detail-laporan.png)
+
 ## Alur Navigasi
 ```mermaid
 flowchart LR
@@ -103,4 +123,4 @@ flowchart LR
 ```
 
 ## Rencana Tools
-Figma / draw.io / Balsamiq. Simpan hasil desain di folder `sprint-2/mockup/` (format PNG) lalu tautkan di file ini.
+Figma / draw.io / Balsamiq. Hasil desain disimpan di folder `sprint-2/mockup/` (format PNG) dan ditampilkan pada bagian Hasil Mockup.
